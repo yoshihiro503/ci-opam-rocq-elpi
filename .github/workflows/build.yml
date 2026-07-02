@@ -1,0 +1,45 @@
+name: Builds
+
+on:
+  push:
+  schedule:
+    - cron: "0 10 * * 1" #every monday morning
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+        ocaml-compiler:
+          - "5.2"
+          - "5.5"
+          - "4.14"
+        coq_version:
+          - "coq.8.20.1"
+          - "rocq-core.9.0.0"
+        rocq_elpi_version:
+          - "coq-elpi.3.2.0"
+          - "rocq-elpi.3.4.0"
+        exclude:
+          - ocaml-compiler: "5.5"
+            coq_version: "9.0.0"
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Set-up OCaml
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: ${{ matrix.ocaml-compiler }}
+          opam-repositories: |
+            default: https://opam.ocaml.org
+            rocq-released: https://rocq-prover.org/opam/released
+      - name: Set-up
+        run: |
+          opam install -y ${{ matrix.coq_version }} ${{ matrix.rocq_elpi_version }}
