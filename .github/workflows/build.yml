@@ -41,4 +41,4 @@ jobs:
             rocq-released: https://rocq-prover.org/opam/released
       - name: Set-up
         run: |
-          opam install -y ${{ matrix.coq_version }} ${{ matrix.rocq_elpi_version }}
+          opam install -y ${{ matrix.coq_version }} ${{ matrix.rocq_elpi_version }} atdgen.2.16.0 atdts.2.16.0 elpi.3.4.2 menhir.20250912 ppx_deriving.6.0.3 ppxlib.0.35.0 re.1.14.0
