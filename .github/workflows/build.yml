@@ -41,4 +41,5 @@ jobs:
             rocq-released: https://rocq-prover.org/opam/released
       - name: Set-up
         run: |
+          opam show --raw rocq-elpi.3.2.0
           opam install -y ${{ matrix.coq_version }} ${{ matrix.rocq_elpi_version }}
