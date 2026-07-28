@@ -20,6 +20,9 @@ jobs:
         ocaml-compiler:
           - "5.2"
           - "4.14"
+        dune:
+          - "3.17.2"
+          - "3.23.1"
         coq_version:
           - "coq.8.20.1"
           - "rocq-core.9.0.0"
@@ -29,6 +32,8 @@ jobs:
         exclude:
           - coq_version: "coq.8.20.1"
             rocq_elpi_version: "rocq-elpi.3.4.0"
+          - os: "windows-latest"
+            coq_version: "rocq-core.9.0.0"
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -42,4 +47,4 @@ jobs:
       - name: Set-up
         run: |
           opam show --raw rocq-elpi.3.2.0
-          opam install -y ${{ matrix.coq_version }} ${{ matrix.rocq_elpi_version }}
+          opam install -y dune.${{ matrix.dune }} ${{ matrix.coq_version }} ${{ matrix.rocq_elpi_version }}
